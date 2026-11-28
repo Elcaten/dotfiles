@@ -239,6 +239,21 @@ The shared configuration is preserved as-is, including identity, aliases, and
 the `delta` pager. Install delta separately. Keep credentials out of this file;
 machine-specific overrides can go in `~/.gitconfig` after the include.
 
+## Noctalia
+
+The `noctalia` package manages `~/.config/noctalia/config.toml`. Install
+Noctalia and any referenced tools separately. The configuration includes
+machine-specific UI scale and screenshot commands; review them on other machines.
+
+```sh
+stow --no-folding --simulate --verbose --target="$HOME" noctalia
+stow --no-folding --verbose --target="$HOME" noctalia
+```
+
+Back up conflicting files before linking. Noctalia's cache and generated data
+remain local. After changing settings in Noctalia, check that `config.toml` is
+still a symlink and that the changes appear in this repository.
+
 ## Hyprland
 
 The `hypr` package manages the Hyprland Lua configuration and portal settings.
@@ -307,7 +322,7 @@ Review changes, then commit and push explicitly. On another machine:
 
 ```sh
 git pull --ff-only
-stow --no-folding --verbose --target="$HOME" kitty rex git fish hypr
+stow --no-folding --verbose --target="$HOME" kitty rex git fish hypr noctalia
 mkdir -p "$HOME/.config/opencode"
 stow --verbose --target="$HOME" opencode
 mkdir -p "$HOME/.agents"
