@@ -31,7 +31,7 @@ If an existing file conflicts, compare it with the repository copy, back it up
 outside `~/.config`, and move it out of the way before applying. Do not use
 `--adopt` to resolve conflicts blindly: it changes repository files.
 
-Use `--no-folding` for Kitty, tmux, Git, and Fish to keep application directories
+Use `--no-folding` for Kitty, Git, and Fish to keep application directories
 real and link individual files. OpenCode and shared agent skills use directory
 links for their skills. Zed uses a directory link for its themes. Follow the
 commands for each package.
@@ -169,27 +169,6 @@ is preserved as-is, including the JetBrains Mono font choice and macOS keybindin
 install the font separately on another desktop. Kitty is optional on a headless
 VPS: omit `kitty` from the commands below if you do not use it there.
 
-## tmux
-
-The `tmux` package manages `~/.config/tmux/tmux.conf`.
-
-```sh
-stow --no-folding --simulate --verbose --target="$HOME" tmux
-stow --no-folding --verbose --target="$HOME" tmux
-```
-
-Back up and move any conflicting existing config aside before applying. The
-configuration is preserved as-is and uses `tpack` to initialize plugins, including
-`tmux-resurrect`. Install tmux and tpack separately on each machine; plugin
-downloads and saved sessions are not managed here. A legacy `~/.tmux.conf` can
-take precedence over this config, so check for it on a new machine.
-
-Reload an existing tmux session with:
-
-```sh
-tmux source-file ~/.config/tmux/tmux.conf
-```
-
 ## Rex
 
 The `rex` package links `init.lua` and its Lua modules into `~/.config/rex/`.
@@ -313,7 +292,7 @@ Review changes, then commit and push explicitly. On another machine:
 
 ```sh
 git pull --ff-only
-stow --no-folding --verbose --target="$HOME" kitty tmux rex git fish
+stow --no-folding --verbose --target="$HOME" kitty rex git fish
 mkdir -p "$HOME/.config/opencode"
 stow --verbose --target="$HOME" opencode
 mkdir -p "$HOME/.agents"
@@ -329,7 +308,7 @@ to avoid dangling links, then pull and stow again.
 ## Unlink
 
 ```sh
-stow --no-folding --delete --target="$HOME" opencode agents kitty tmux rex zed git fish
+stow --no-folding --delete --target="$HOME" opencode agents kitty rex zed git fish
 ```
 
 This removes managed symlinks, not repository files or unrelated configuration.
