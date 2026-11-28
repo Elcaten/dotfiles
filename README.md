@@ -239,6 +239,21 @@ The shared configuration is preserved as-is, including identity, aliases, and
 the `delta` pager. Install delta separately. Keep credentials out of this file;
 machine-specific overrides can go in `~/.gitconfig` after the include.
 
+## Hyprland
+
+The `hypr` package manages the Hyprland Lua configuration and portal settings.
+It preserves the current machine's monitor, input, and startup settings; review
+these before applying on another machine. Install Hyprland and the referenced
+applications separately.
+
+```sh
+stow --no-folding --simulate --verbose --target="$HOME" hypr
+stow --no-folding --verbose --target="$HOME" hypr
+```
+
+Back up conflicting files before linking. Directories remain real and individual
+files are linked, so local files can coexist. Reload Hyprland after changes.
+
 ## Fish
 
 The `fish` package manages `config.fish`, shared `conf.d` snippets, and the seven
@@ -292,7 +307,7 @@ Review changes, then commit and push explicitly. On another machine:
 
 ```sh
 git pull --ff-only
-stow --no-folding --verbose --target="$HOME" kitty rex git fish
+stow --no-folding --verbose --target="$HOME" kitty rex git fish hypr
 mkdir -p "$HOME/.config/opencode"
 stow --verbose --target="$HOME" opencode
 mkdir -p "$HOME/.agents"
