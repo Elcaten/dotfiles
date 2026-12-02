@@ -269,6 +269,10 @@ stow --no-folding --verbose --target="$HOME" hypr
 Back up conflicting files before linking. Directories remain real and individual
 files are linked, so local files can coexist. Reload Hyprland after changes.
 
+Hyprland loads `~/.config/hypr/config/permissions.lua` through `hyprland.lua`.
+The module ships with permission enforcement and example rules commented out.
+Restart Hyprland after changing permission settings or rules.
+
 ## Fish
 
 The `fish` package manages `config.fish`, shared `conf.d` snippets, and the seven

@@ -1,5 +1,3 @@
--- CachyOS Hyprland Configuration
-
 require("config.animations")
 require("config.autostart")
 require("config.colors")
@@ -10,5 +8,6 @@ require("config.inputs")
 require("config.binds")
 require("config.misc")
 require("config.monitors")
+require("config.permissions")
 require("config.windowrules")
 require("config.workspaces")
