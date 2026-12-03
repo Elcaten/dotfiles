@@ -1,0 +1,27 @@
+* {
+    font-family: "Noto Sans", sans-serif;
+    font-size: 12px;
+}
+
+window#waybar {
+    background-color: #111826;
+    color: #dddddd;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: #dddddd;
+}
+
+#workspaces button.active {
+    background-color: #182545;
+    color: #82dccc;
+}
+
+#language,
+#network,
+#wireplumber,
+#battery,
+#tray {
+    padding: 0 4px;
+}
