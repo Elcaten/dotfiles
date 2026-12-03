@@ -60,7 +60,7 @@ hl.bind("SUPER + SHIFT + C",  hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
 hl.bind("SUPER + Z",          hl.dsp.exec_cmd(noctCall .. "settings-toggle"))
 hl.bind("SUPER + X",          hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"))
 hl.bind("SUPER + period",     hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher /emo"))
-hl.bind("SUPER + L",          hl.dsp.exec_cmd(noctCall .. "session lock"))
+hl.bind("SUPER + L",          hl.dsp.exec_cmd("hyprlock"))
 hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd(noctCall .. "panel-toggle session"))
 
 ---------------------------

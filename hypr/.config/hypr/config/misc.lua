@@ -4,7 +4,7 @@ hl.config({
         no_donation_nag = true,
     },
     misc = {
-        -- disable_hyprland_logo  = true,
+        disable_hyprland_logo  = true,
         enable_swallow = true,
         swallow_regex = "(kitty)",
     },
