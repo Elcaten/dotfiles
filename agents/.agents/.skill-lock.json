@@ -1,7 +1,19 @@
 {
-  "version": 3,
-  "skills": {},
   "dismissed": {
     "findSkillsPrompt": true
-  }
+  },
+  "skills": {
+    "grill-me": {
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "installedAt": "2026-12-03T01:42:40.676Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-12-03T01:42:40.676Z"
+    }
+  },
+  "version": 3
 }
