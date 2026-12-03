@@ -155,9 +155,10 @@ immediately.
 
 ## Kitty
 
-The `kitty` package manages `kitty.conf`, `current-theme.conf`,
-`quick-access-terminal.conf`, and the custom macOS icon `kitty.app.png` under
-`~/.config/kitty/`. Backup files (`*.bak`) stay local.
+The `kitty` package manages `kitty.conf` and the appearance-specific files
+`dark-theme.auto.conf`, `light-theme.auto.conf`, and
+`no-preference-theme.auto.conf` under `~/.config/kitty/`. Backup files
+(`*.bak`) stay local.
 
 ```sh
 stow --no-folding --simulate --verbose --target="$HOME" kitty
