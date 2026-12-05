@@ -255,6 +255,21 @@ Back up conflicting files before linking. Noctalia's cache and generated data
 remain local. After changing settings in Noctalia, check that `config.toml` is
 still a symlink and that the changes appear in this repository.
 
+## Darkman
+
+The `darkman` package manages `~/.config/darkman/config.yaml` and the executable
+mode-change hook at `~/.local/share/darkman/darkman.sh`. Install Darkman
+separately and review the sunrise and sunset coordinates on other machines.
+Back up any existing files at these paths before linking.
+
+```sh
+stow --no-folding --simulate --verbose --target="$HOME" darkman
+stow --no-folding --verbose --target="$HOME" darkman
+```
+
+The hook updates the desktop color scheme, rewrites
+`~/.config/gtk-3.0/settings.ini`, and restarts the desktop portals.
+
 ## Hyprland
 
 The `hypr` package manages the Hyprland Lua configuration and portal settings.
@@ -327,7 +342,7 @@ Review changes, then commit and push explicitly. On another machine:
 
 ```sh
 git pull --ff-only
-stow --no-folding --verbose --target="$HOME" kitty rex git fish hypr noctalia
+stow --no-folding --verbose --target="$HOME" kitty rex git fish hypr noctalia darkman
 mkdir -p "$HOME/.config/opencode"
 stow --verbose --target="$HOME" opencode
 mkdir -p "$HOME/.agents"
@@ -343,7 +358,7 @@ to avoid dangling links, then pull and stow again.
 ## Unlink
 
 ```sh
-stow --no-folding --delete --target="$HOME" opencode agents kitty rex zed git fish
+stow --no-folding --delete --target="$HOME" opencode agents kitty rex zed git fish darkman
 ```
 
 This removes managed symlinks, not repository files or unrelated configuration.
