@@ -8,8 +8,8 @@ hl.window_rule({
     match = { class = "^opencode-scratchpad$" },
     workspace = "special:agent",
     float = true,
-    size = { "monitor_w*0.92", "monitor_h*0.42" },
-    move = { "monitor_w*0.04", "monitor_h*0.04" },
+    size = { "monitor_w*0.96", "monitor_h*0.62" },
+    move = { "monitor_w*0.02", "monitor_w*0.02" },
 })
 
 -- Picture-in-Picture
