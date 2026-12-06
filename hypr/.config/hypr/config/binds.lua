@@ -1,5 +1,8 @@
 -- Key bindings, see https://wiki.hypr.land/configuring/core/binds/ for more
 
+hl.bind("SUPER + M", hl.dsp.exit())
+hl.bind("SUPER + L",     hl.dsp.exec_cmd("hyprlock"))
+
 local noctCall = "noctalia msg "
 local launchPrefix = "" -- if you are not using UWSM, make this empty (e.g. "")
 
