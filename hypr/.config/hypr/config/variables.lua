@@ -5,7 +5,6 @@ FILE_MANAGER = "thunar"
 BROWSER      = 'gtk-launch "$(xdg-settings get default-web-browser)"'
 EDITOR       = "zeditor --new"
 CALCULATOR   = "gnome-calculator"
-MENU         = "hyprlauncher"
 
 -- Monitors
 MONITOR1 = ""

@@ -1,0 +1,13 @@
+@import "shared/alabaster.rasi"
+
+* {
+    background: rgba(247, 247, 247, 96%);
+    foreground: #000000;
+    muted:      #474747;
+    surface:    #e6e6e6;
+    outline:    #d2d2d2;
+    selection:  #cbcdf6;
+    active:     #005f9e;
+    urgent:     #a13a2e;
+    match:      bold #8a5000;
+}

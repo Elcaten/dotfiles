@@ -24,7 +24,9 @@ hl.bind("SUPER + Right", hl.dsp.focus({ direction = "right" }))
 hl.bind("SUPER + Up",    hl.dsp.focus({ direction = "up" }))
 hl.bind("SUPER + Down",  hl.dsp.focus({ direction = "down" }))
 hl.bind("ALT + Tab",           hl.dsp.window.cycle_next())
--- hl.bind("SUPER + Tab",   hl.dsp.exec_cmd(noctCall .. "window-switcher"))
+hl.bind("SUPER + Tab", hl.dsp.exec_cmd(
+    "rofi -show window -kb-element-next '' -kb-row-tab Tab"
+))
 
 -- Move active window around workspaces
 -- SUPER + SHIFT + arrows to move around current workspace
@@ -53,7 +55,7 @@ hl.bind("SUPER + mouse:272", hl.dsp.window.drag()) -- SUPER + press & drag the m
 ---- LAUNCHER ----
 ------------------
 
-hl.bind("SUPER + Space", hl.dsp.exec_cmd(MENU))
+hl.bind("SUPER + Space", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind("SUPER + Return",     hl.dsp.exec_cmd(launchPrefix .. TERMINAL))
 hl.bind("SUPER + E",          hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER))
 hl.bind("SUPER + T",          hl.dsp.exec_cmd(launchPrefix .. EDITOR))

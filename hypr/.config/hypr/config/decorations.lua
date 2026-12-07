@@ -1,5 +1,7 @@
 -- Look and feel configuration
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
+local colors = require("config.colors")
+
 hl.config({
     general = {
         gaps_in = 3,
@@ -9,32 +11,32 @@ hl.config({
         resize_on_border = true,
         col = {
             active_border = {
-                colors = { CACHYLGREEN, CACHYDGREEN },
+                colors = { colors.accent, colors.accent_secondary },
                 angle = 45,
             },
-            inactive_border = CACHYGRAY,
+            inactive_border = colors.outline,
         },
         layout = "dwindle",
     },
     -- group = {
     --     col = {
-    --         border_active = CACHYLBLUE,
-    --         border_inactive = CACHYGRAY,
-    --         border_locked_active = CACHYDBLUE,
-    --         border_locked_inactive = CACHYGRAY,
+    --         border_active = colors.link,
+    --         border_inactive = colors.outline,
+    --         border_locked_active = colors.accent_secondary,
+    --         border_locked_inactive = colors.outline,
     --     },
     --     groupbar = {
     --         col = {
-    --             active = CACHYLGREEN,
-    --             inactive = CACHYGRAY,
-    --             locked_active = CACHYDBLUE,
-    --             locked_inactive = CACHYGRAY,
+    --             active = colors.accent,
+    --             inactive = colors.outline,
+    --             locked_active = colors.accent_secondary,
+    --             locked_inactive = colors.outline,
     --         },
     --     },
     -- },
     decoration = {
         dim_special = 0.5,
-        rounding = 15,
+        rounding = 7,
         rounding_power = 3,
         active_opacity = 0.95,
         inactive_opacity = 0.85,

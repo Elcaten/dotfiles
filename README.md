@@ -289,6 +289,25 @@ Hyprland loads `~/.config/hypr/config/permissions.lua` through `hyprland.lua`.
 The module ships with permission enforcement and example rules commented out.
 Restart Hyprland after changing permission settings or rules.
 
+## Rofi
+
+The `rofi` package manages `~/.config/rofi/config.rasi` and the Alabaster Light
+and Dark themes. Back up and move any conflicting file before linking.
+
+```sh
+stow --no-folding --simulate --verbose --target="$HOME" rofi
+stow --no-folding --verbose --target="$HOME" rofi
+```
+
+Rofi starts with Alabaster Light. With the `darkman` package linked and the
+service running, the mode-change hook selects the matching theme for each new
+Rofi launch. Run the hook once after linking both packages to apply the current
+mode immediately.
+
+```sh
+mode=$(darkman get) && "${XDG_DATA_HOME:-$HOME/.local/share}/darkman/rofi.sh" "$mode"
+```
+
 ## Fish
 
 The `fish` package manages `config.fish`, shared `conf.d` snippets, and the seven
@@ -342,7 +361,7 @@ Review changes, then commit and push explicitly. On another machine:
 
 ```sh
 git pull --ff-only
-stow --no-folding --verbose --target="$HOME" kitty rex git fish hypr noctalia darkman
+stow --no-folding --verbose --target="$HOME" kitty rex git fish hypr noctalia darkman rofi
 mkdir -p "$HOME/.config/opencode"
 stow --verbose --target="$HOME" opencode
 mkdir -p "$HOME/.agents"
@@ -358,7 +377,7 @@ to avoid dangling links, then pull and stow again.
 ## Unlink
 
 ```sh
-stow --no-folding --delete --target="$HOME" opencode agents kitty rex zed git fish darkman
+stow --no-folding --delete --target="$HOME" opencode agents kitty rex zed git fish darkman rofi
 ```
 
 This removes managed symlinks, not repository files or unrelated configuration.

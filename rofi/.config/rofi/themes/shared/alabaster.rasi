@@ -1,0 +1,83 @@
+* {
+    background-color: transparent;
+    text-color: var(foreground);
+    border-color: var(outline);
+}
+
+window {
+    width: 28em;
+    padding: 14px;
+    border: 1px;
+    border-radius: 8px;
+    background-color: var(background);
+}
+
+mainbox {
+    spacing: 10px;
+}
+
+inputbar {
+    children: [ prompt, entry, overlay, case-indicator ];
+    spacing: 10px;
+    padding: 8px 10px;
+    border: 1px;
+    border-radius: 5px;
+    background-color: var(surface);
+}
+
+prompt, overlay, case-indicator {
+    text-color: var(muted);
+}
+
+entry {
+    cursor: text;
+    placeholder: "Type to filter";
+    placeholder-color: var(muted);
+}
+
+listview {
+    lines: 8;
+    fixed-height: false;
+    spacing: 2px;
+    scrollbar: false;
+}
+
+element {
+    padding: 6px 10px;
+    spacing: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+element normal.active, element alternate.active, element selected.active {
+    text-color: var(active);
+}
+
+element normal.urgent, element alternate.urgent, element selected.urgent {
+    text-color: var(urgent);
+}
+
+element selected.normal, element selected.active, element selected.urgent, button selected {
+    background-color: var(selection);
+}
+
+element-text, element-icon {
+    text-color: inherit;
+    cursor: inherit;
+}
+
+element-text {
+    highlight: var(match);
+}
+
+element-icon {
+    size: 1.2em;
+}
+
+textbox, button {
+    padding: 6px 10px;
+}
+
+button {
+    cursor: pointer;
+}
