@@ -20,8 +20,6 @@ configuration {
 /*	run-command: "{cmd}";*/
 /*	run-list-command: "";*/
 /*	run-shell-command: "{terminal} -e {cmd}";*/
-/*	window-command: "wmctrl -i -R {window}";*/
-/*	window-match-fields: "all";*/
 /*	icon-theme: ;*/
 /*	drun-match-fields: "name,generic,exec,categories,keywords";*/
 /*	drun-categories: ;*/
@@ -50,7 +48,6 @@ configuration {
 /*	dpi: -1;*/
 /*	threads: 0;*/
 /*	scroll-method: 0;*/
-/*	window-format: "{w}    {c}   {t}";*/
 /*	click-to-exit: true;*/
 /*	touch-scroll-step: 0;*/
 /*	global-kb: false;*/
@@ -59,7 +56,6 @@ configuration {
 /*	combi-display-format: "{mode} {text}";*/
 /*	matching-negate-char: '-' /* unsupported */;*/
 /*	cache-dir: ;*/
-/*	window-thumbnail: false;*/
 /*	drun-use-desktop-cache: false;*/
 /*	drun-reload-desktop-cache: false;*/
 /*	normalize-match: false;*/
@@ -71,7 +67,6 @@ configuration {
 /*	imdkit: true;*/
 /*	fallback-icon-themes: "Adwaita,gnome";*/
 /*	pid: "/run/user/1000/rofi.pid";*/
-/*	display-window: ;*/
 /*	display-run: ;*/
 /*	display-ssh: ;*/
 /*	display-drun: ;*/

@@ -24,19 +24,7 @@ hl.bind("SUPER + Right", hl.dsp.focus({ direction = "right" }))
 hl.bind("SUPER + Up",    hl.dsp.focus({ direction = "up" }))
 hl.bind("SUPER + Down",  hl.dsp.focus({ direction = "down" }))
 hl.bind("ALT + Tab",           hl.dsp.window.cycle_next())
--- While Rofi is open, let it handle cycling and accept on Super release.
-hl.bind("SUPER + Tab", hl.dsp.exec_cmd(
-    "rofi -show window -global-kb -window-hide-active-window true"
-    .. " -kb-accept-entry '!Super_L,!Super_R'"
-    .. " -kb-accept-custom '' -kb-accept-custom-alt '' -kb-row-select ''"
-    .. " -kb-mode-next Shift+Right -kb-mode-previous Shift+Left -kb-mode-complete ''"
-    .. " -kb-element-next '' -kb-element-prev ''"
-    .. " -kb-row-left '' -kb-row-right ''"
-    .. " -kb-row-down 'Super+Tab'"
-    .. " -kb-row-up 'Super+ISO_Left_Tab'"
-    .. " -kb-remove-char-back 'Super+BackSpace'"
-    .. " -kb-cancel 'Super+Escape'"
-), { non_consuming = true })
+hl.bind("SUPER + Tab", hl.dsp.exec_cmd("snappy-switcher next --mod super"))
 
 -- Move active window around workspaces
 -- SUPER + SHIFT + arrows to move around current workspace
