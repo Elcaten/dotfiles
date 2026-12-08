@@ -13,7 +13,7 @@ gtk-application-prefer-dark-theme=1
 EOF
     ;;
 light)
-    gsettings set org.gnome.desktop.interface color-scheme 'default'
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
     gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
 
     mkdir -p "$HOME/.config/gtk-3.0"
@@ -29,7 +29,5 @@ EOF
     ;;
 esac
 
-# gsettings set org.example.app theme "$THEME"
-#
-# Make already-running GTK3 apps (e.g. the portal file picker) pick it up.
-systemctl --user restart xdg-desktop-portal-gtk xdg-desktop-portal 2>/dev/null || true
+# Refresh the GTK portal file picker without restarting the main portal.
+systemctl --user restart xdg-desktop-portal-gtk 2>/dev/null || true
