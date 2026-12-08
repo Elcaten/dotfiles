@@ -35,6 +35,7 @@ hl.config({
     --     },
     -- },
     decoration = {
+        dim_around = 0.5,
         dim_special = 0.5,
         rounding = 7,
         rounding_power = 3,
@@ -43,15 +44,9 @@ hl.config({
         fullscreen_opacity = 1,
         blur = {
             size = 2,
-            passes = 1,
+            passes = 2,
             special = true,
         },
-        -- shadow = {
-        --     enabled      = true,
-        --     range        = 4,
-        --     render_power = 3,
-        --     color        = 0xee1a1a1a,
-        -- },
     },
 })
 

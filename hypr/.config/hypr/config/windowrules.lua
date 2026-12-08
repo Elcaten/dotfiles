@@ -99,3 +99,9 @@ hl.layer_rule({
   blur = true,
   blur_popups = true,
 })
+
+hl.layer_rule({
+    name = "rofi-dim",
+    match = { namespace = "^rofi$" },
+    dim_around = true,
+})
