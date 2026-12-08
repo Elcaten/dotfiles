@@ -9,3 +9,9 @@ hl.workspace_rule({ workspace = "6", persistent = true })
 
 -- The scratch workspace slides vertically using Hyprland's default direction.
 hl.workspace_rule({ workspace = "special:scratch", animation = "slidevert",  gaps_out = 24, })
+
+hl.layer_rule({
+    match = { namespace = "snappy-switcher" },
+    blur = true,
+    ignore_alpha = 0.01,
+})

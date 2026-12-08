@@ -23,8 +23,8 @@ hl.bind("SUPER + Left",  hl.dsp.focus({ direction = "left" }))
 hl.bind("SUPER + Right", hl.dsp.focus({ direction = "right" }))
 hl.bind("SUPER + Up",    hl.dsp.focus({ direction = "up" }))
 hl.bind("SUPER + Down",  hl.dsp.focus({ direction = "down" }))
-hl.bind("ALT + Tab",           hl.dsp.window.cycle_next())
-hl.bind("SUPER + Tab", hl.dsp.exec_cmd("snappy-switcher next --mod super"))
+hl.bind("ALT + TAB", hl.dsp.exec_cmd("$HOME/.local/bin/snappy-switcher next --workspace --mod alt"))
+hl.bind("SUPER + Tab", hl.dsp.exec_cmd("$HOME/.local/bin/snappy-switcher next --mod super"))
 
 -- Move active window around workspaces
 -- SUPER + SHIFT + arrows to move around current workspace

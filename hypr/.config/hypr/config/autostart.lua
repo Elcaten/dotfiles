@@ -8,7 +8,7 @@ hl.on("hyprland.start", function ()
         systemctl --user start --no-block hyprpolkitagent.service
         systemctl --user restart darkman.service
     ]])
-    hl.exec_cmd("snappy-switcher --daemon")
+    hl.exec_cmd("$HOME/.local/bin/snappy-switcher --daemon")
     hl.exec_cmd("xhost +SI:localuser:root")
     hl.exec_cmd("opencode service start")
     hl.exec_cmd("command -v waybar >/dev/null && exec waybar")
