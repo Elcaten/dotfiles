@@ -6,7 +6,8 @@ hl.config({
     misc = {
         disable_hyprland_logo  = true,
         enable_swallow = true,
-        swallow_regex = "(kitty)",
+        swallow_regex         = "(kitty)",
+        disable_splash_rendering = true
     },
     xwayland = {
         force_zero_scaling = true,
