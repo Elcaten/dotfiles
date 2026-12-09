@@ -37,7 +37,7 @@ hl.config({
     decoration = {
         dim_around = 0.5,
         dim_special = 0.5,
-        rounding = 7,
+        rounding = 15,
         rounding_power = 3,
         active_opacity = 0.95,
         inactive_opacity = 0.85,
