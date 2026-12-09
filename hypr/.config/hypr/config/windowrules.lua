@@ -100,6 +100,11 @@ hl.layer_rule({
   blur_popups = true,
 })
 
+hl.window_rule({
+    match = { class = "^(org\\.manjaro\\.pamac\\.manager|pamac-manager)$" },
+    float = true,
+})
+
 hl.layer_rule({
     name = "rofi-dim",
     match = { namespace = "^rofi$" },
