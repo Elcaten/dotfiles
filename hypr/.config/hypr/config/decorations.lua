@@ -35,7 +35,7 @@ hl.config({
     --     },
     -- },
     decoration = {
-        dim_around = 0.5,
+        dim_around = 0.15,
         dim_special = 0.5,
         rounding = 15,
         rounding_power = 3,
@@ -47,6 +47,9 @@ hl.config({
             passes = 2,
             special = true,
         },
+        shadow = {
+            enabled = false
+        }
     },
 })
 

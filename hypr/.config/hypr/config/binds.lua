@@ -1,7 +1,9 @@
 -- Key bindings, see https://wiki.hypr.land/configuring/core/binds/ for more
 
+hl.config({ binds = { hide_special_on_workspace_change = true } })
+
 hl.bind("SUPER + M", hl.dsp.exit())
-hl.bind("SUPER + L",     hl.dsp.exec_cmd("hyprlock"))
+hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"))
 
 local noctCall = "noctalia msg "
 local launchPrefix = "" -- if you are not using UWSM, make this empty (e.g. "")
@@ -168,16 +170,3 @@ hl.bind("SUPER + grave", function()
     end
     hl.exec_cmd(launchPrefix .. TERMINAL .. " --class opencode-scratchpad -e opencode")
 end)
-
--- Dismiss the scratch or agent workspace on the focused monitor.
-hl.bind("Escape", function()
-    local workspace = hl.get_active_special_workspace()
-    local name = workspace and workspace.name
-    if name == "special:scratch" then
-        hl.dispatch(hl.dsp.workspace.toggle_special("scratch"))
-    elseif name == "special:agent" then
-        hl.dispatch(hl.dsp.workspace.toggle_special("agent"))
-    else
-        return { ok = false }
-    end
-end, { auto_consuming = true })
