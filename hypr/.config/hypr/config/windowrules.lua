@@ -9,20 +9,18 @@ hl.window_rule({
     workspace = "special:agent",
     float = true,
     size = { "monitor_w*0.96", "monitor_h*0.82" },
-    move = { "monitor_w*0.02", "monitor_w*0.02" },
-})
-
--- Picture-in-Picture
-hl.window_rule({
-    match             = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" },
-    float             = true,
-    keep_aspect_ratio = true,
-    size              = { "max(monitor_w, monitor_h)*0.25", "min(monitor_w, monitor_h)*0.25" },
-    pin               = true,
+    move = { "monitor_w*0.02", "monitor_w*0.022" },
 })
 
 -- Apps
-hl.window_rule({ match = { class = "^(.*[Ll]auncher.*)$" }, float = true })
+hl.window_rule({
+    match = { class = "^(org\\.manjaro\\.pamac\\.manager|pamac-manager)$" },
+    float = true,
+})
+hl.window_rule({
+    match = { class = "^nmtui$" },
+    float = true, center = true, size = { 700, 450 }, persistent_size = false,
+})
 hl.window_rule({ match = { class = "^(.*[Cc]alc.*)$" }, float = true, size = { "max(monitor_w, monitor_h)*0.17", "min(monitor_w, monitor_h)*0.43" } })
 hl.window_rule({ match = { class = "^(org\\.kde\\.keditfiletype)$" }, float = true })
 hl.window_rule({ match = { class = "^(org\\.kde\\.ark)$" }, size = { "max(monitor_w, monitor_h)*0.40", "min(monitor_w, monitor_h)*0.40" } })
@@ -42,9 +40,10 @@ hl.window_rule({
 })
 
 -- Opacity Overrides
-local terminals = "^(kitty|ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)$"
+local browsers = "^(firefox|helium)$"
+local terminals = "^(kitty|ghostty|)$"
 
-hl.window_rule({ match = { class = "^(firefox|helium)$" }, opacity = "1.0 override" })
+hl.window_rule({ match = { class = browsers }, opacity = "1.0 override" })
 hl.window_rule({ match = { class = terminals }, opacity = "1.0 override" }) -- Override opacity in favor of terminal settings for opacity. If your terminal doesn't support transparency, you can remove this rule.
 hl.window_rule({ match = { class = "^(mpv|org.kde.haruna|.*plex.*|org\\.kde\\.gwenview|.*vlc.*)$" }, opacity = "1.0 override" })
 
@@ -54,14 +53,6 @@ local floatApps = {
     { class = "^(org.pulseaudio.pavucontrol|blueman-manager|nm-applet|nm-connection-editor)$" },
 }
 for _, m in ipairs(floatApps) do hl.window_rule({ match = m, float = true }) end
-
-hl.window_rule({
-    match = { class = "^nmtui$" },
-    float = true,
-    center = true,
-    size = { 700, 450 },
-    persistent_size = false,
-})
 
 -- Float Common Modals
 local modalMatches = {
@@ -94,23 +85,6 @@ hl.window_rule({
         pin        = false,
     },
     no_focus = true,
-})
-
--- Noctalia layer rule
-hl.layer_rule({
-  name = "noctalia",
-  match = {
-    namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
-  },
-  no_anim = true,
-  ignore_alpha = 0.5,
-  blur = true,
-  blur_popups = true,
-})
-
-hl.window_rule({
-    match = { class = "^(org\\.manjaro\\.pamac\\.manager|pamac-manager)$" },
-    float = true,
 })
 
 hl.layer_rule({

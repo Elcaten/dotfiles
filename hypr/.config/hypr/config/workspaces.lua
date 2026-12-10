@@ -13,5 +13,6 @@ hl.workspace_rule({ workspace = "special:scratch", animation = "slidevert",  gap
 hl.layer_rule({
     match = { namespace = "snappy-switcher" },
     blur = true,
-    ignore_alpha = 0.01,
+    -- ignore_alpha = 0.01,
+    -- dim_around = true,
 })
