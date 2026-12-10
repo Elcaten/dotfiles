@@ -23,9 +23,3 @@ hl.layer_rule({
     ignore_alpha = 0.01,
     dim_around = true,
 })
-
-hl.layer_rule({
-    name = "swayosd-blur",
-    match = { namespace = "^swayosd$" },
-    ignore_alpha = 0.01,
-})

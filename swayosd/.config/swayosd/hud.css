@@ -1,6 +1,6 @@
 window#osd {
   background-color: @hud_background;
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(40px);
   border: 1px solid @hud_outline;
   border-radius: 22px;
 }
