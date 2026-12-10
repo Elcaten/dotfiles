@@ -1,5 +1,5 @@
 -- Look and feel configuration
--- Refer to https://wiki.hypr.land/configuring/core/config-options/
+-- https://wiki.hypr.land/configuring/core/config-options/
 local colors = require("config.colors")
 
 hl.config({
