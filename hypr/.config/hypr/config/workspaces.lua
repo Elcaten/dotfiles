@@ -11,8 +11,21 @@ hl.workspace_rule({ workspace = "6", persistent = true })
 hl.workspace_rule({ workspace = "special:scratch", animation = "slidevert",  gaps_out = 24, })
 
 hl.layer_rule({
+    name = "rofi-dim",
+    match = { namespace = "^rofi$" },
+    dim_around = true,
+})
+
+
+hl.layer_rule({
     match = { namespace = "snappy-switcher" },
     blur = true,
     ignore_alpha = 0.01,
     dim_around = true,
+})
+
+hl.layer_rule({
+    name = "swayosd-blur",
+    match = { namespace = "^swayosd$" },
+    ignore_alpha = 0.01,
 })

@@ -1,0 +1,6 @@
+@define-color hud_background rgba(33, 38, 37, 0.55);
+@define-color hud_outline #272d2c;
+@define-color hud_foreground #a1a8a6;
+@define-color hud_surface #191e1d;
+@define-color hud_gap #191e1d;
+@define-color hud_active #9da4a2;

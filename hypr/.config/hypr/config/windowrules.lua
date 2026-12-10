@@ -89,9 +89,3 @@ hl.window_rule({
     },
     no_focus = true,
 })
-
-hl.layer_rule({
-    name = "rofi-dim",
-    match = { namespace = "^rofi$" },
-    dim_around = true,
-})

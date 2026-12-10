@@ -18,4 +18,12 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("opencode service start")
     hl.exec_cmd("command -v waybar >/dev/null && exec waybar")
     hl.exec_cmd("$HOME/.config/hypr/scripts/start-hyprpaper.sh")
+    hl.exec_cmd([[
+        hook="${XDG_DATA_HOME:-$HOME/.local/share}/darkman/swayosd.sh"
+        if [ -x "$hook" ]; then
+            mode=$(darkman get 2>/dev/null) || mode=light
+            "$hook" "$mode" --init
+        fi
+        exec swayosd-server
+    ]])
 end)

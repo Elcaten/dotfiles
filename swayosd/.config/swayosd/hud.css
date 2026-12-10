@@ -1,0 +1,41 @@
+window#osd {
+  background-color: @hud_background;
+  backdrop-filter: blur(20px);
+  border: 1px solid @hud_outline;
+  border-radius: 22px;
+}
+
+window#osd #container {
+  margin: 20px 24px;
+}
+
+window#osd image,
+window#osd label {
+  color: @hud_foreground;
+}
+
+window#osd image {
+  -gtk-icon-size: 40px;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+window#osd progressbar:disabled,
+window#osd image:disabled {
+  opacity: 0.5;
+}
+
+window#osd trough {
+  min-width: 192px;
+  min-height: 8px;
+  border: none;
+  border-radius: 2px 0 0 2px;
+  background: repeating-linear-gradient(to right, @hud_surface 0px, @hud_surface 10px, @hud_gap 10px, @hud_gap 12px);
+}
+
+window#osd progress {
+  min-height: 8px;
+  border: none;
+  border-radius: 2px 0 0 2px;
+  background: repeating-linear-gradient(to right, @hud_active 0px, @hud_active 10px, @hud_gap 10px, @hud_gap 12px);
+}
