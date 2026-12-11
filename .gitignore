@@ -1,5 +1,7 @@
 .DS_Store
 
+/kitty/.config/kitty/local.conf
+
 # Fish state and per-machine configuration must stay local.
 /fish/.config/fish/fish_variables
 /fish/.config/fish/conf.d/99-*.fish

@@ -155,19 +155,22 @@ immediately.
 
 ## Kitty
 
-The `kitty` package manages `kitty.conf` and the appearance-specific files
-`dark-theme.auto.conf`, `light-theme.auto.conf`, and
-`no-preference-theme.auto.conf` under `~/.config/kitty/`. Backup files
-(`*.bak`) stay local.
+The `kitty` package puts the shared settings in `kitty.conf` under
+`~/.config/kitty/`. Kitty reads `linux.conf` or `macos.conf` after the shared
+settings. For settings specific to one machine, create
+`~/.config/kitty/local.conf`. Kitty reads it last if it exists. Git and Stow
+ignore that file in this repository.
+
+The package also manages `dark-theme.auto.conf`, `light-theme.auto.conf`, and
+`no-preference-theme.auto.conf`. Backup files (`*.bak`) stay local.
 
 ```sh
 stow --no-folding --simulate --verbose --target="$HOME" kitty
 stow --no-folding --verbose --target="$HOME" kitty
 ```
 
-Back up and move conflicting existing files aside before applying. The config
-is preserved as-is, including the JetBrains Mono font choice and macOS keybindings;
-install the font separately on another desktop. Kitty is optional on a headless
+Back up and move conflicting existing files aside before applying. Install
+FiraCode Nerd Font Mono separately on another desktop. Kitty is optional on a headless
 VPS: omit `kitty` from the commands below if you do not use it there.
 
 ## Rex
