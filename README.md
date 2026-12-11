@@ -173,6 +173,18 @@ Back up and move conflicting existing files aside before applying. Install
 FiraCode Nerd Font Mono separately on another desktop. Kitty is optional on a headless
 VPS: omit `kitty` from the commands below if you do not use it there.
 
+## AeroSpace
+
+The macOS-only `aerospace` package manages `~/.config/aerospace/aerospace.toml`.
+Back up any conflicting config before linking. Move any legacy
+`~/.aerospace.toml` out of the way so AeroSpace uses the new path.
+
+```sh
+stow --no-folding --simulate --verbose --target="$HOME" aerospace
+stow --no-folding --verbose --target="$HOME" aerospace
+aerospace reload-config
+```
+
 ## Rex
 
 The `rex` package links `init.lua` and its Lua modules into `~/.config/rex/`.
@@ -373,6 +385,8 @@ mkdir -p "$HOME/.config/zed"
 stow --verbose --target="$HOME" zed
 ```
 
+On macOS, also stow `aerospace` if you use it (see AeroSpace above).
+
 Pulling updates existing linked files; rerunning Stow creates links for new ones.
 Before pulling a change that removes managed files, unstow the old package first
 to avoid dangling links, then pull and stow again.
@@ -382,5 +396,7 @@ to avoid dangling links, then pull and stow again.
 ```sh
 stow --no-folding --delete --target="$HOME" opencode agents kitty rex zed git fish darkman rofi
 ```
+
+For AeroSpace, run `stow --no-folding --delete --target="$HOME" aerospace`.
 
 This removes managed symlinks, not repository files or unrelated configuration.
