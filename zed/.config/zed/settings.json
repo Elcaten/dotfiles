@@ -90,8 +90,8 @@
     "font_size": 14,
   },
   "theme": {
-    "dark": "Alabaster Dark",
-    "light": "Alabaster",
+    "dark": "macOS Classic Dark",
+    "light": "macOS Classic Light",
     "mode": "system",
   },
   "theme_overrides": {
