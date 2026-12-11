@@ -1,37 +1,125 @@
 {
-  "git_panel": {
-    "group_by": "staging"
+  "agent": {
+    "button": false,
   },
-  "which_key": {
-    "delay_ms": 350,
-    "enabled": true
-  },
+  "agent_buffer_font_size": 14.0,
   "agent_servers": {
     "codex-acp": {
       "default_config_options": {
         "model": "gpt-6.2-sol",
-        "reasoning_effort": "medium"
+        "reasoning_effort": "medium",
       },
       "type": "registry",
     },
   },
-  "use_system_path_prompts": false,
+  "buffer_font_family": "FiraCode Nerd Font Mono",
+  "buffer_font_size": 14.0,
+  "close_panel_on_toggle": true,
+  "collaboration_panel": {
+    "button": false,
+  },
+  "diff_view_style": "unified",
+  "double_click_in_multibuffer": "open",
+  "format_on_save": "modifications_if_available",
+  "git_panel": {
+    "group_by": "staging",
+    "status_style": "label_color",
+    "file_icons": true,
+  },
+  "helix_mode": true,
+  "inline_code_actions": true,
+  "languages": {
+    "TypeScript": {
+      "code_actions_on_format": {
+        "source.organizeImports": true,
+        "source.fixAll.eslint": true,
+      },
+    },
+    "TSX": {
+      "code_actions_on_format": {
+        "source.organizeImports": true,
+        "source.fixAll.eslint": true,
+      },
+    },
+  },
+  "lsp": {
+    "vtsls": {
+      "settings": {
+        "typescript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always",
+          },
+        },
+        "javascript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always",
+          },
+        },
+      },
+      "enable_lsp_tasks": true,
+    },
+  },
   "markdown_preview": {
     "open_markdown_files_in_preview": true,
   },
-  "buffer_line_height": "standard",
-  "ui_font_family": "Ubuntu",
-  "buffer_font_family": "Ubuntu Mono",
-  "agent_buffer_font_size": 15.0,
-  "buffer_font_size": 16.0,
-  "double_click_in_multibuffer": "open",
-  "vim_mode": false,
-  "helix_mode": true,
-  "vim": {
-    "toggle_relative_line_numbers": true,
+  "outline_panel": {
+    "button": false,
   },
+  "project_panel": {
+    "button": false,
+    "entry_spacing": "standard",
+    "show_diagnostics": "all",
+    "diagnostic_badges": true,
+    "hide_root": true,
+  },
+  "redact_private_values": true,
+  "search": {
+    "button": false,
+  },
+  "status_bar": {
+    "show_active_file": true,
+  },
+  "soft_wrap": "editor_width",
   "telemetry": {
     "diagnostics": false,
     "metrics": false,
+  },
+  "terminal": {
+    "copy_on_select": true,
+    "font_family": "FiraCode Nerd Font Mono",
+    "font_size": 14,
+  },
+  "theme": {
+    "dark": "Alabaster Dark",
+    "light": "Alabaster",
+    "mode": "system",
+  },
+  "theme_overrides": {
+    "Alabaster": {
+      "editor.diff_hunk.added.background": "#00a00044",
+      "editor.diff_hunk.added.hollow_background": "#00a00033",
+      "editor.diff_hunk.added.hollow_border": "#00dd00aa",
+      "editor.diff_hunk.deleted.background": "#d0304044",
+      "editor.diff_hunk.deleted.hollow_background": "#d0304033",
+      "editor.diff_hunk.deleted.hollow_border": "#ff5060aa",
+    },
+    "Alabaster Dark": {
+      "editor.diff_hunk.added.background": "#56b4e944",
+      "editor.diff_hunk.added.hollow_background": "#56b4e933",
+      "editor.diff_hunk.added.hollow_border": "#56b4e9cc",
+      "editor.diff_hunk.deleted.background": "#ffb45444",
+      "editor.diff_hunk.deleted.hollow_background": "#ffb45433",
+      "editor.diff_hunk.deleted.hollow_border": "#ffb454cc",
+    },
+  },
+  "ui_font_family": "Ubuntu",
+  "use_system_path_prompts": false,
+  "vim": {
+    "toggle_relative_line_numbers": true,
+  },
+  "vim_mode": false,
+  "which_key": {
+    "delay_ms": 350,
+    "enabled": true,
   },
 }
