@@ -55,34 +55,30 @@
     },
   },
 
-  // Replace CTRL+shift+g with CMD+shift+g to toggle git panel
-  // to match other panels CMD prefixed keybindings
+  // Agent panel bindings
+  // Opencode-style keybindings
   {
-    "context": "Workspace",
+    "context": "AgentPanel",
     "bindings": {
-      "cmd-shift-g": "git_panel::ToggleFocus",
+      "ctrl-x m": "agent::ToggleModelSelector",
     },
   },
   {
-    "context": "AcpThread",
-    "unbind": {
-      "cmd-shift-g": "agent::SelectPreviousThreadMatch",
-    },
-  },
-  {
-    "context": "Pane",
-    "unbind": {
-      "cmd-shift-g": "search::SelectPreviousMatch",
-    },
-  },
-  {
-    "context": "Workspace",
-    "unbind": {
-      "ctrl-shift-g": "git_panel::ToggleFocus",
+    "context": "AcpThread > Editor",
+    "bindings": {
+      "ctrl-t": "agent::ToggleThinkingEffortMenu",
     },
   },
 
   // Git panel bindings
+  // Replace CTRL+shift+g with CMD+shift+g to toggle git panel
+  // to match other panels CMD prefixed keybindings
+  {
+    "bindings": {
+      "cmd-shift-g": "git_panel::ToggleFocus",
+    },
+  },
+  // Open file vim-style
   {
     "context": "GitPanel",
     "bindings": {
