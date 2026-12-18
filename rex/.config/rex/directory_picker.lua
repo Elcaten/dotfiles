@@ -1,5 +1,5 @@
 return function()
-  local home = os.getenv("HOME")
+  local home = assert(os.getenv("HOME"), "HOME is not set")
   local directory = home .. "/src"
 
   while true do
@@ -59,7 +59,9 @@ return function()
     elseif choice == "parent" then
       directory = directory:match("^(.*)/[^/]+/?$") or "/"
       if directory == "" then directory = "/" end
-    elseif type(choice) == "table" then
+    elseif type(choice) == "string" then
+      directory = choice
+    else
       local path = choice.text
       if path == "~" then
         directory = home
@@ -70,8 +72,6 @@ return function()
       elseif path ~= "" then
         directory = directory .. "/" .. path
       end
-    else
-      directory = choice
     end
   end
 end
