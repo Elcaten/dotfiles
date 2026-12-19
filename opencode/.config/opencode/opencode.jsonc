@@ -1,3 +1,4 @@
 {
+  "websearch": { "provider": "tavily" },
   "$schema": "https://opencode.ai/config.json"
 }
