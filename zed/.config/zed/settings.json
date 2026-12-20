@@ -1,5 +1,10 @@
 {
   "agent": {
+    "commit_message_model": {
+      "provider": "openai-subscribed",
+      "model": "gpt-6.1-terra",
+      "enable_thinking": false,
+    },
     "button": false,
   },
   "agent_buffer_font_size": 14.0,
@@ -7,7 +12,7 @@
     "codex-acp": {
       "default_config_options": {
         "mode": "agent-full-access",
-        "model": "gpt-6.1-terra",
+        "model": "gpt-6.2-sol",
         "reasoning_effort": "medium",
       },
       "type": "registry",
@@ -96,7 +101,7 @@
     "mode": "system",
   },
   "theme_overrides": {
-    "Alabaster": {
+    "macOS Classic Light": {
       "editor.diff_hunk.added.background": "#00a00044",
       "editor.diff_hunk.added.hollow_background": "#00a00033",
       "editor.diff_hunk.added.hollow_border": "#00dd00aa",
@@ -104,13 +109,13 @@
       "editor.diff_hunk.deleted.hollow_background": "#d0304033",
       "editor.diff_hunk.deleted.hollow_border": "#ff5060aa",
     },
-    "Alabaster Dark": {
+    "macOS Classic Dark": {
       "editor.diff_hunk.added.background": "#56b4e944",
       "editor.diff_hunk.added.hollow_background": "#56b4e933",
-      "editor.diff_hunk.added.hollow_border": "#56b4e9cc",
-      "editor.diff_hunk.deleted.background": "#ffb45444",
-      "editor.diff_hunk.deleted.hollow_background": "#ffb45433",
-      "editor.diff_hunk.deleted.hollow_border": "#ffb454cc",
+      "editor.diff_hunk.added.hollow_border": "#56b4e9bb",
+      "editor.diff_hunk.deleted.background": "#ffad4022",
+      "editor.diff_hunk.deleted.hollow_background": "#ffad401a",
+      "editor.diff_hunk.deleted.hollow_border": "#ffad40cc",
     },
   },
   "ui_font_family": "Ubuntu",
