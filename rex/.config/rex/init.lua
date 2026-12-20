@@ -2,6 +2,14 @@ local pick_directory = require("directory_picker")
 local opencode = require("opencode")
 local session_models = require("session_models")
 
+-- Restart only bare foreground commands. Fish handles the `y` wrapper.
+for _, program in ipairs({ "lazygit", "yazi" }) do
+  rex.set("resume.trust." .. program, {
+    command = { program },
+    detect = true,
+  })
+end
+
 rex.action{
   name = "new_project_session",
   title = "New Session in Directory…",
