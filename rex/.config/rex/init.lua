@@ -2,6 +2,32 @@ local pick_directory = require("directory_picker")
 local opencode = require("opencode")
 local session_models = require("session_models")
 
+local function pick_server()
+  local servers = rex.servers()
+  if #servers == 0 then return false end
+  table.sort(servers)
+  local items = { { id = "local", title = "Local" } }
+  for i, label in ipairs(servers) do
+    items[#items + 1] = { id = tostring(i), title = label }
+  end
+  local choice = rex.ui.pick{ title = "Choose a server", items = items }
+  if choice == "local" then return false end
+  if choice then return servers[tonumber(choice)] end
+end
+
+local function create_session(ctx, server, options)
+  if server then return rex.server(server).call("session.create", options) end
+  if not ctx.server then return rex.call("session.create", options) end
+
+  -- rex.call follows the focused remote session. Use the local CLI instead.
+  local result, err = rex.exec({
+    "rex", "api", "call", "session.create", assert(rex.json.encode(options)),
+  }, { timeout = 10, env = { REX_SERVER = false, REX_BLOCK = false } })
+  if not result then return nil, err end
+  if not result.ok then return nil, result.stderr end
+  return rex.json.decode(result.stdout)
+end
+
 -- Restart only bare foreground commands. Fish handles the `y` wrapper.
 for _, program in ipairs({ "lazygit", "yazi" }) do
   rex.set("resume.trust." .. program, {
@@ -14,8 +40,11 @@ rex.action{
   name = "new_project_session",
   title = "New Session in Directory…",
 
-  run = function()
-    local directory = pick_directory()
+  run = function(ctx)
+    local server = pick_server()
+    if server == nil then return end
+
+    local directory = pick_directory(server)
     if not directory then return end
 
     local model = opencode.pick_model()
@@ -25,10 +54,10 @@ rex.action{
 
     local normalized_directory = directory:gsub("/+$", "")
     local session_label = normalized_directory:match("([^/]+)$") or "/"
-    local session, err = rex.call("session.create", {
+    local session, err = create_session(ctx, server, {
       label = session_label,
       initial_windows = {
-        { layout = opencode.layout(directory, model) },
+        { layout = opencode.layout(directory, model, server) },
       },
     })
 
@@ -56,7 +85,7 @@ rex.action{
     end
 
     local window, err = rex.session.new_window{
-      layout = opencode.layout(directory, session_models.load(ctx.session_id)),
+      layout = opencode.layout(directory, session_models.load(ctx.session_id), ctx.server),
     }
     if not window then error(err, 0) end
 
