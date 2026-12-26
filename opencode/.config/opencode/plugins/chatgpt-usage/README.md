@@ -13,6 +13,15 @@ The server part owns one shared `codex app-server` process and polls it every
 60 seconds. Plugin instances for additional OpenCode locations share that
 monitor, while each TUI receives updates over plugin RPC.
 
+OpenCode discovers this local plugin from `plugins/chatgpt-usage` and loads
+its server and TUI entry points through the exports in `package.json`. No
+extra plugin entry in `opencode.jsonc` is needed.
+
+## Type checking
+
+From this directory, run `npm ci` and then `npm run typecheck`. OpenCode
+loads the TypeScript sources directly; there is no separate build step.
+
 ## Requirements
 
 Install the Codex CLI and sign in with the same ChatGPT account used by

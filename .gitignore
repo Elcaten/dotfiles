@@ -8,3 +8,4 @@
 /fish/.config/fish/conf.d/00-local.fish
 /fish/.config/fish/completions/
 /fish/.config/fish/functions/fish_user_key_bindings.fish
+opencode/.config/opencode/plugins/chatgpt-usage/node_modules/

@@ -1,0 +1,20 @@
+{
+    "compilerOptions": {
+        "module": "preserve",
+        "moduleResolution": "bundler",
+        "target": "esnext",
+        "lib": ["esnext"],
+        "types": ["node"],
+        "noEmit": true,
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+        "jsx": "preserve",
+        "jsxImportSource": "@opentui/solid",
+        "verbatimModuleSyntax": true,
+        "isolatedModules": true,
+        "noUncheckedSideEffectImports": true,
+        "skipLibCheck": true
+    },
+    "include": ["src"]
+}
