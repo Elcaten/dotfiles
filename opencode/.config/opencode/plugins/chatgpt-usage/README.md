@@ -1,13 +1,18 @@
 # ChatGPT usage
 
-Global OpenCode plugin that shows the remaining weekly ChatGPT Work/Codex
-allowance and its reset day in the home and prompt footers.
+Global OpenCode plugin that shows the remaining five-hour and weekly ChatGPT
+Work/Codex allowances on one line in the session sidebar footer. In your OpenCode
+`cli.json`, set `session.sidebar` to `"auto"` so the sidebar appears when the
+terminal is wide enough. Reopen OpenCode after installing the plugin.
 
 Example:
 
 ```text
-24% left ↻Mon
+5h 72% ↻14:30 · 7d 24% ↻Mon
 ```
+
+Percentages show how much allowance is left. The five-hour reset is shown in
+local time; the weekly reset is shown as a weekday.
 
 The server part owns one shared `codex app-server` process and polls it every
 60 seconds. Plugin instances for additional OpenCode locations share that
