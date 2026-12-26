@@ -1,6 +1,13 @@
-local function list_paths(directory)
+local function list_paths(directory, create)
   local home = assert(os.getenv("HOME"), "HOME is not set")
   directory = directory or home .. "/src"
+  if create then
+    assert(directory:sub(1, 1) == "/", "Use an absolute directory path")
+    local result, err = rex.exec({ "/bin/mkdir", "-p", directory }, { timeout = 5 })
+    if not result then error(err, 0) end
+    if not result.ok then error(result.stderr, 0) end
+  end
+
   local listing, err = rex.exec({
     "/usr/bin/find", "-L", directory,
     "-mindepth", "1", "-maxdepth", "1",
@@ -15,17 +22,17 @@ end
 rex.action{
   name = "project_directories",
   title = "List Project Directories",
-  args = { directory = "string?" },
+  args = { directory = "string?", create = "boolean?" },
   run = function(_, args)
-    return list_paths(args.directory)
+    return list_paths(args.directory, args.create)
   end,
 }
 
-local function listing_for(server, directory)
-  if not server then return list_paths(directory) end
+local function listing_for(server, directory, create)
+  if not server then return list_paths(directory, create) end
   local reply, err = rex.server(server).call("client.action", {
     action = "project_directories",
-    args = directory and { directory = directory } or nil,
+    args = { directory = directory, create = create or nil },
   })
   if not reply then error(server .. ": " .. tostring(err), 0) end
   return reply.result
@@ -33,8 +40,10 @@ end
 
 return function(server)
   local directory
+  local create = false
   while true do
-    local listing = listing_for(server, directory)
+    local listing = listing_for(server, directory, create)
+    create = false
     directory = listing.directory
     local home = listing.home
     local folders = {}
@@ -68,7 +77,7 @@ return function(server)
 
     local choice = rex.ui.pick{
       title = server and (server .. ": " .. directory) or directory,
-      placeholder = "Filter folders or enter a path",
+      placeholder = "Filter folders or enter a path to open or create",
       items = items,
       allow_other = true,
     }
@@ -84,6 +93,7 @@ return function(server)
       directory = choice
     else
       local path = choice.text
+      create = path ~= ""
       if path == "~" then
         directory = home
       elseif path:sub(1, 2) == "~/" then
@@ -91,7 +101,7 @@ return function(server)
       elseif path:sub(1, 1) == "/" then
         directory = path
       elseif path ~= "" then
-        directory = directory .. "/" .. path
+        directory = directory:gsub("/+$", "") .. "/" .. path
       end
     end
   end
