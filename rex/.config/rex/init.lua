@@ -28,30 +28,35 @@ local function create_session(ctx, server, options)
   return rex.json.decode(result.stdout)
 end
 
-local function select_remote_session(server, session_id)
-  local origin = rex.client.inspect{}
-  local app = origin and origin.client and origin.client.info
-  if not app or app.kind ~= "app" or not app.label or app.label == "" then return end
+local function select_remote_session(ctx, server, session)
+  local origin, err = rex.client.inspect{ client_id = ctx.client_id }
+  if not origin then return nil, "Could not identify the Rex app: " .. tostring(err) end
+  local app = origin.client and origin.client.info
+  if not app or app.kind ~= "app" or not app.label or app.label == "" then
+    return nil, "The initiating Rex app did not report a client label"
+  end
 
   local host = rex.server(server)
-  local listing = host.call("client.list")
+  local listing, list_err = host.call("client.list", {})
+  if not listing then return nil, "Could not list clients on " .. server .. ": " .. tostring(list_err) end
   local client_id
-  for _, client in ipairs(listing and listing.clients or {}) do
+  for _, client in ipairs(listing.clients or {}) do
     local info = client.info
     if client.connection_state ~= "lost" and info and info.kind == "app"
       and info.label == app.label and info.platform == app.platform
       and info.name == app.name and info.version == app.version then
-      if client_id then return end
+      if client_id then return nil, "More than one Rex app matched on " .. server end
       client_id = client.client_id
     end
   end
-  if not client_id then return end
+  if not client_id then return nil, "No connected Rex app matched " .. app.label .. " on " .. server end
 
   -- The app has a separate connection to each server. Ask through the target host.
+  local window = session.initial_windows and session.initial_windows[1]
   return host.call("client.perform", {
     client_id = client_id,
     action = "session.select",
-    args = { session_id = session_id },
+    args = { session_id = session.session_id, window_id = window and window.window_id },
     timeout_ms = 4000,
   })
 end
@@ -97,15 +102,17 @@ rex.action{
       rex.client.queue("session.select", { session_id = session.session_id })
       return
     end
+    local detail = "Open it from that host in the Rex sidebar"
     if server then
-      local ok, selected = pcall(select_remote_session, server, session.session_id)
+      local ok, selected, select_err = pcall(select_remote_session, ctx, server, session)
       if ok and selected then return end
+      detail = "Auto-open failed: " .. tostring(ok and select_err or selected)
     end
 
     rex.ui.pick{
       title = "Created " .. session_label .. " on " .. (server or "Local"),
       items = {
-        { id = "done", title = "Done", subtitle = "Open it from that host in the Rex sidebar" },
+        { id = "done", title = "Open it from that host in the Rex sidebar", subtitle = detail },
       },
     }
   end,
