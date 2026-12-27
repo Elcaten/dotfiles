@@ -15,21 +15,31 @@ local function pick_server()
   if choice then return servers[tonumber(choice)] end
 end
 
-local function create_session(ctx, server, options)
-  if server then return rex.server(server).call("session.create", options) end
-  if not ctx.server then return rex.call("session.create", options) end
-
-  -- rex.call follows the focused remote session. Use the local CLI instead.
+local function call_local(method, args)
   local result, err = rex.exec({
-    "rex", "api", "call", "session.create", assert(rex.json.encode(options)),
+    "/bin/sh", "-c", [[
+      bundled='/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS'
+      PATH="$PATH:$HOME/.local/bin:/opt/local/bin:/opt/homebrew/bin:/usr/local/bin:$bundled"
+      exec rex api call "$@"
+    ]], "rex", method, assert(rex.json.encode(args)),
   }, { timeout = 10, env = { REX_SERVER = false, REX_BLOCK = false } })
   if not result then return nil, err end
   if not result.ok then return nil, result.stderr end
   return rex.json.decode(result.stdout)
 end
 
+local function create_session(ctx, server, options)
+  if server then return rex.server(server).call("session.create", options) end
+  if not ctx.server then return rex.call("session.create", options) end
+
+  -- rex.call follows the focused remote session.
+  return call_local("session.create", options)
+end
+
 local function select_remote_session(ctx, server, session)
-  local origin, err = rex.client.inspect{ client_id = ctx.client_id }
+  if not ctx.client_id then return nil, "The launcher did not receive a Rex client ID" end
+  -- Inspect the app's local connection even when a remote session has focus.
+  local origin, err = call_local("client.inspect", { client_id = ctx.client_id })
   if not origin then return nil, "Could not identify the Rex app: " .. tostring(err) end
   local app = origin.client and origin.client.info
   if not app or app.kind ~= "app" or not app.label or app.label == "" then
@@ -37,7 +47,7 @@ local function select_remote_session(ctx, server, session)
   end
 
   local host = rex.server(server)
-  local listing, list_err = host.call("client.list", {})
+  local listing, list_err = host.call("client.list", { kinds = { "app" } })
   if not listing then return nil, "Could not list clients on " .. server .. ": " .. tostring(list_err) end
   local client_id
   for _, client in ipairs(listing.clients or {}) do
@@ -103,16 +113,19 @@ rex.action{
       return
     end
     local detail = "Open it from that host in the Rex sidebar"
+    local subtitle
     if server then
       local ok, selected, select_err = pcall(select_remote_session, ctx, server, session)
       if ok and selected then return end
-      detail = "Auto-open failed: " .. tostring(ok and select_err or selected)
+      local reason = tostring(ok and select_err or selected):gsub("^.-%.lua:%d+:%s*", "")
+      detail = reason
+      subtitle = "Auto-open failed. Open the session from the Rex sidebar."
     end
 
     rex.ui.pick{
       title = "Created " .. session_label .. " on " .. (server or "Local"),
       items = {
-        { id = "done", title = "Open it from that host in the Rex sidebar", subtitle = detail },
+        { id = "done", title = detail, subtitle = subtitle },
       },
     }
   end,
