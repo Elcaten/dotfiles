@@ -28,6 +28,34 @@ local function create_session(ctx, server, options)
   return rex.json.decode(result.stdout)
 end
 
+local function select_remote_session(server, session_id)
+  local origin = rex.client.inspect{}
+  local app = origin and origin.client and origin.client.info
+  if not app or app.kind ~= "app" or not app.label or app.label == "" then return end
+
+  local host = rex.server(server)
+  local listing = host.call("client.list")
+  local client_id
+  for _, client in ipairs(listing and listing.clients or {}) do
+    local info = client.info
+    if client.connection_state ~= "lost" and info and info.kind == "app"
+      and info.label == app.label and info.platform == app.platform
+      and info.name == app.name and info.version == app.version then
+      if client_id then return end
+      client_id = client.client_id
+    end
+  end
+  if not client_id then return end
+
+  -- The app has a separate connection to each server. Ask through the target host.
+  return host.call("client.perform", {
+    client_id = client_id,
+    action = "session.select",
+    args = { session_id = session_id },
+    timeout_ms = 4000,
+  })
+end
+
 -- Restart only bare foreground commands. Fish handles the `y` wrapper.
 for _, program in ipairs({ "lazygit", "yazi" }) do
   rex.set("resume.trust." .. program, {
@@ -65,9 +93,21 @@ rex.action{
 
     session_models.save(session.session_id, model)
 
-    rex.client.queue("session.select", {
-      session_id = session.session_id,
-    })
+    if not server and not ctx.server then
+      rex.client.queue("session.select", { session_id = session.session_id })
+      return
+    end
+    if server then
+      local ok, selected = pcall(select_remote_session, server, session.session_id)
+      if ok and selected then return end
+    end
+
+    rex.ui.pick{
+      title = "Created " .. session_label .. " on " .. (server or "Local"),
+      items = {
+        { id = "done", title = "Done", subtitle = "Open it from that host in the Rex sidebar" },
+      },
+    }
   end,
 }
 
